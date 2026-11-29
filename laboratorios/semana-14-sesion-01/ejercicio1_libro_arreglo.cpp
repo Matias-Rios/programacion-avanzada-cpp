@@ -21,20 +21,33 @@ public:
     LibroArreglo() {
         // TODO 1: deja el vector con NIVELES casillas en 0 (reserve y
         // push_back), antes de que llegue el primer evento.
+        cantidades.reserve(NIVELES);
+        for(int i=0;i<NIVELES;i++){
+            cantidades.push_back(0);
+        }
     }
 
     void agregar(int precio, int cantidad) {
         // TODO 2: suma la cantidad en la casilla de ese precio.
+         int posicion=precio-PRECIO_MINIMO;
+        cantidades[posicion]+=cantidad;
     }
-
     void cancelar(int precio, int cantidad) {
         // TODO 2: resta la cantidad, sin bajar de 0 (como el mapa, que borra
         // el nivel cuando se cancela todo lo que habia).
+        int posicion=precio-PRECIO_MINIMO;
+        if(cantidades[posicion]<=cantidad){
+            cantidades[posicion]=0;
+        }
+        else{
+            cantidades[posicion]-=cantidad;
+        }
     }
 
     int cantidadEn(int precio) {
         // TODO 3: devuelve lo que hay en la casilla de ese precio.
-        return 0;
+        int posicion=precio-PRECIO_MINIMO;
+        return cantidades[posicion];
     }
 
 private:
